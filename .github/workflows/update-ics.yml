@@ -3,9 +3,10 @@ name: Update KZZ ICS
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 23 * * *" # 北京时间 07:00
-    - cron: "0 1 * * *"  # 北京时间 09:00
-    - cron: "0 3 * * *"  # 北京时间 11:00
+    # Run off the hour; leave more time before morning reminders.
+    - cron: "17 22 * * *" # 北京时间 06:17
+    - cron: "17 0 * * *"  # 北京时间 08:17
+    - cron: "17 3 * * *"  # 北京时间 11:17
 
 permissions:
   contents: write
@@ -34,12 +35,38 @@ jobs:
         run: python -m unittest discover -s tests
 
       - name: Generate ICS
-        run: python main.py
+        id: generate
+        shell: bash
+        run: |
+          # The writer replaces the file atomically, even if its contents are unchanged.
+          before=$(stat -c '%i' kzz.ics)
+          python main.py
+          if [ "$(stat -c '%i' kzz.ics)" != "$before" ]; then
+            printf 'refreshed_at=%s\n' "$(stat -c '%Y' kzz.ics)" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Validate ICS
         run: |
           grep -q "BEGIN:VCALENDAR" kzz.ics
           grep -q "END:VCALENDAR" kzz.ics
+
+      - name: Record ICS refresh
+        shell: bash
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          REFRESHED_AT: ${{ steps.generate.outputs.refreshed_at }}
+        run: |
+          {
+            printf '### ICS refresh\n\n'
+            printf -- '- Trigger: `%s`\n' "${SCHEDULE:-manual}"
+            if [ -n "$REFRESHED_AT" ]; then
+              printf -- '- ICS generated: %s UTC / %s Beijing\n' \
+                "$(date -u -d "@$REFRESHED_AT" '+%F %T')" \
+                "$(TZ=Asia/Shanghai date -d "@$REFRESHED_AT" '+%F %T')"
+            else
+              printf -- '- Existing ICS kept; no new file generated.\n'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Show diff
         run: git diff -- kzz.ics
