@@ -207,9 +207,10 @@ https://gitee.com/shuheng17/bond-calendar/raw/main/kzz.ics
 `.github/workflows/update-ics.yml` 已配置：
 
 - 支持手动触发 `workflow_dispatch`。
-- 每天 UTC 23:00、01:00、03:00 自动运行，对应北京时间每天 07:00、09:00、11:00；多跑几次可以降低 GitHub 定时任务延迟或漏跑的影响。
+- 每天 UTC 22:17、00:17、03:17 自动运行，对应北京时间每天 06:17、08:17、11:17。避开整点，给上午提醒留出更新时间；实际启动仍可能延迟。
 - 运行 `python -m unittest discover -s tests` 检查筛选、提醒和 UID 规则。
 - 运行 `python main.py` 生成 `kzz.ics`。
+- 在 Actions 运行摘要记录 ICS 的实际生成时间（UTC 和北京时间），或注明沿用了旧文件。这个时间不代表订阅客户端已同步。
 - 只在 `kzz.ics` 有变化时提交。
 - 提交时只执行 `git add kzz.ics`。
 - 如已配置 Gitee secrets，会自动同步到 Gitee。
