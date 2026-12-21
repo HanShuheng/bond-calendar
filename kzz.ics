@@ -40,7 +40,7 @@ ACTION:DISPLAY
 DESCRIPTION:【申购日】广酒转债
 TRIGGER:PT3H
 END:VALARM
-DESCRIPTION:【申购日】广酒转债\n代码: 113713\n申购: 754043\n正股: 广州酒家(603043)\n登记: 2026-12-18 | 配售: 1.368/股\n规模: 7.74亿 | 评级: AA+\n来源: 东方财富\n详情: https://data.eastmoney.com/kzz/detail/113713.html
+DESCRIPTION:【申购日】广酒转债\n代码: 113713\n申购: 754043\n正股: 广州酒家(603043)\n登记: 2026-12-18 | 配售: 1.368/股\n规模: 7.74亿 | 评级: AA+\n中签率: 0.0016%\n来源: 东方财富\n详情: https://data.eastmoney.com/kzz/detail/113713.html
 DTEND:20261221T013500Z
 DTSTART:20261221T013000Z
 SUMMARY:【申购日】广酒转债
@@ -58,7 +58,7 @@ ACTION:DISPLAY
 DESCRIPTION:【申购日】智领转债
 TRIGGER:PT3H
 END:VALARM
-DESCRIPTION:【申购日】智领转债\n代码: 113071\n申购: 783717\n正股: 中创智领(601717)\n登记: 2026-12-18 | 配售: 2.658/股\n规模: 40.52亿 | 评级: AAA\n来源: 东方财富\n详情: https://data.eastmoney.com/kzz/detail/113071.html
+DESCRIPTION:【申购日】智领转债\n代码: 113071\n申购: 783717\n正股: 中创智领(601717)\n登记: 2026-12-18 | 配售: 2.658/股\n规模: 40.52亿 | 评级: AAA\n中签率: 0.0096%\n来源: 东方财富\n详情: https://data.eastmoney.com/kzz/detail/113071.html
 DTEND:20261221T013500Z
 DTSTART:20261221T013000Z
 SUMMARY:【申购日】智领转债
@@ -76,7 +76,7 @@ ACTION:DISPLAY
 DESCRIPTION:【中签结果公布】广酒转债
 TRIGGER:PT3H30M
 END:VALARM
-DESCRIPTION:【中签结果公布】广酒转债\n代码: 113713\n申购: 754043\n正股: 广州酒家(603043)\n登记: 2026-12-18 | 配售: 1.368/股\n规模: 7.74亿 | 评级: AA+\n来源: 东方财富\n详情: https://data.eastmoney.com/kzz/detail/113713.html
+DESCRIPTION:【中签结果公布】广酒转债\n代码: 113713\n申购: 754043\n正股: 广州酒家(603043)\n登记: 2026-12-18 | 配售: 1.368/股\n规模: 7.74亿 | 评级: AA+\n中签率: 0.0016%\n来源: 东方财富\n详情: https://data.eastmoney.com/kzz/detail/113713.html
 DTEND:20261223T013500Z
 DTSTART:20261223T013000Z
 SUMMARY:【中签结果公布】广酒转债
@@ -94,7 +94,7 @@ ACTION:DISPLAY
 DESCRIPTION:【中签结果公布】智领转债
 TRIGGER:PT3H30M
 END:VALARM
-DESCRIPTION:【中签结果公布】智领转债\n代码: 113071\n申购: 783717\n正股: 中创智领(601717)\n登记: 2026-12-18 | 配售: 2.658/股\n规模: 40.52亿 | 评级: AAA\n来源: 东方财富\n详情: https://data.eastmoney.com/kzz/detail/113071.html
+DESCRIPTION:【中签结果公布】智领转债\n代码: 113071\n申购: 783717\n正股: 中创智领(601717)\n登记: 2026-12-18 | 配售: 2.658/股\n规模: 40.52亿 | 评级: AAA\n中签率: 0.0096%\n来源: 东方财富\n详情: https://data.eastmoney.com/kzz/detail/113071.html
 DTEND:20261223T013500Z
 DTSTART:20261223T013000Z
 SUMMARY:【中签结果公布】智领转债
